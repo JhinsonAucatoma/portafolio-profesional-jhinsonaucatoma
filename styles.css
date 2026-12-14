@@ -13,10 +13,10 @@
   --color-pure-white: #FFFFFF;
 
   /* Tonos Derivados para Alto Contraste WCAG AAA (Baja Visión) */
-  --color-ink-primary: #2B292A;     /* Derivado profundo de #565254 para lectura sin fatiga */
-  --color-ink-secondary: #565254;   /* Texto secundario con contraste > 7:1 sobre #FFFFFF */
-  --color-accent-tech: #3E4C59;     /* Acento técnico sobrio que armoniza con la paleta neutra */
-  --color-focus-ring: #1D4ED8;      /* Anillo de foco de alta visibilidad para teclado */
+  --color-ink-primary: #2B292A;
+  --color-ink-secondary: #565254;
+  --color-accent-tech: #3E4C59;
+  --color-focus-ring: #1D4ED8;
 
   /* Tipografía Universal y de Baja Visión */
   --font-body: 'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -77,14 +77,12 @@ body.page {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Indicador de foco universal para navegación con teclado */
 :focus-visible {
   outline: 3px solid var(--color-focus-ring);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
-/* Enlace de salto accesible */
 .skip-link {
   position: absolute;
   top: -100px;
@@ -221,7 +219,6 @@ body.page {
   color: var(--color-pure-white);
 }
 
-/* Botón de Accesibilidad Visual */
 .a11y-controls__btn {
   display: inline-flex;
   align-items: center;
@@ -245,14 +242,14 @@ body.page {
 }
 
 /* ==========================================================================
-   BLOQUE: CONTENEDORES RESERVADOS DE PROPORCIÓN EXACTA (21:9, 4:3, 9:16)
+   BLOQUE: CONTENEDORES DE IMÁGENES DE PROPORCIÓN EXACTA (21:9 Y 4:3)
    ========================================================================== */
 
 .media-slot {
   position: relative;
   width: 100%;
-  background-color: var(--color-pure-white);
-  border: 1.5px dashed var(--color-slate-gray);
+  background: linear-gradient(135deg, var(--color-pure-white) 0%, #F4F1F3 100%);
+  border: 1px solid var(--color-timberwolf);
   border-radius: var(--radius-md);
   overflow: hidden;
   display: flex;
@@ -269,60 +266,23 @@ body.page {
   aspect-ratio: 4 / 3;
 }
 
-.media-slot--9x16 {
-  aspect-ratio: 9 / 16;
-  max-width: 310px;
-  margin: 0 auto;
-}
-
 .media-slot__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--color-ink-secondary);
   transition: transform var(--duration-base) var(--ease-smooth);
 }
 
 .media-slot:hover .media-slot__img {
   transform: scale(1.03);
-}
-
-.media-slot__placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 1.25rem;
-  color: var(--color-wenge);
-  background: linear-gradient(135deg, var(--color-pure-white) 0%, #F4F1F3 100%);
-  width: 100%;
-  height: 100%;
-}
-
-.media-slot__icon {
-  font-size: 2rem;
-  color: var(--color-slate-gray);
-  margin-bottom: 0.5rem;
-}
-
-.media-slot__ratio {
-  display: inline-block;
-  background-color: var(--color-wenge);
-  color: var(--color-pure-white);
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 0.15rem 0.55rem;
-  border-radius: 4px;
-  letter-spacing: 0.05em;
-  margin-bottom: 0.4rem;
-}
-
-.media-slot__text {
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  color: var(--color-ink-secondary);
-  max-width: 28ch;
 }
 
 /* ==========================================================================
@@ -647,46 +607,6 @@ body.page {
 }
 
 /* ==========================================================================
-   BLOQUE: VIDEOS VERTICALES 9:16 (TIKTOK / REELS)
-   ========================================================================== */
-
-.vertical-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-  gap: 2rem;
-}
-
-.vertical-card {
-  background-color: var(--color-snow);
-  border: 1px solid var(--color-timberwolf);
-  border-radius: var(--radius-md);
-  padding: 1.25rem;
-  text-align: center;
-  transition: transform var(--duration-base) var(--ease-smooth), box-shadow var(--duration-base) var(--ease-smooth);
-}
-
-.vertical-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-hover);
-}
-
-.vertical-card__info {
-  margin-top: 1.1rem;
-}
-
-.vertical-card__title {
-  font-family: var(--font-heading);
-  font-size: 1.1rem;
-  color: var(--color-ink-primary);
-  margin-bottom: 0.35rem;
-}
-
-.vertical-card__desc {
-  font-size: var(--fs-xs);
-  color: var(--color-ink-secondary);
-}
-
-/* ==========================================================================
    BLOQUE: TIMELINE FORMACIÓN
    ========================================================================== */
 
@@ -700,7 +620,7 @@ body.page {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 1.25rem;
-  background-color: var(--color-pure-white);
+  background-color: var(--color-snow);
   border: 1px solid var(--color-timberwolf);
   border-radius: var(--radius-md);
   padding: 1.5rem;
@@ -758,10 +678,11 @@ body.page {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
   gap: 2.75rem;
-  background-color: var(--color-snow);
+  background-color: var(--color-pure-white);
   border: 1px solid var(--color-timberwolf);
   border-radius: var(--radius-lg);
   padding: 2.25rem;
+  box-shadow: var(--shadow-subtle);
 }
 
 .contact-box__text {
@@ -815,7 +736,7 @@ body.page {
   font-family: var(--font-body);
   font-size: var(--fs-sm);
   color: var(--color-ink-primary);
-  background-color: var(--color-pure-white);
+  background-color: var(--color-snow);
   border: 1.5px solid var(--color-slate-gray);
   border-radius: var(--radius-sm);
   transition: border-color var(--duration-fast) ease;
@@ -946,7 +867,6 @@ body.page {
   transform: translateY(0);
 }
 
-/* Respeto estricto a usuarios con sensibilidad al movimiento */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1001,6 +921,6 @@ body.page {
   }
 
   .media-slot--21x9 {
-    aspect-ratio: 16 / 9; /* Adaptación ergonómica en pantallas móviles estrechas */
+    aspect-ratio: 16 / 9;
   }
 }
